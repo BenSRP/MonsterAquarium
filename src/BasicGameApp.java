@@ -38,14 +38,26 @@ public class BasicGameApp implements Runnable {
    public JPanel panel;
    
 	public BufferStrategy bufferStrategy;
-	public Image astroPic;
+	public Image santaPic;
+	public Image pilgrimPic;
+	public Image scaryPic;
+	public Image candyPic;
+	public Image turkeyPic;
+	public Image cakePic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	private Santa claus;
+	private Pilgrim thanks;
+	private Scary jack;
+	private Candycorn corn;
+	private Turkey dinner;
+	private Yulelog log;
 
 
-   // Main method definition
+
+
+	// Main method definition
    // This is the code that runs first and automatically
 	public static void main(String[] args) {
 		BasicGameApp ex = new BasicGameApp();   //creates a new instance of the game
@@ -63,8 +75,22 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
+		santaPic = Toolkit.getDefaultToolkit().getImage("Claus.png"); //load the picture
 		claus = new Santa(10,100);
+		pilgrimPic = Toolkit.getDefaultToolkit().getImage("Thanksgiver.png"); //load the picture
+		thanks = new Pilgrim(50,50);
+		scaryPic = Toolkit.getDefaultToolkit().getImage("Pumpkin.png"); //load the picture
+		jack = new Scary(100,200);
+
+		//foods
+		candyPic = Toolkit.getDefaultToolkit().getImage("candycorn.png"); //load the picture
+		corn = new Candycorn(400,400);
+		turkeyPic = Toolkit.getDefaultToolkit().getImage("turkey.png"); //load the picture
+		dinner = new Turkey(500,500);
+		cakePic = Toolkit.getDefaultToolkit().getImage("cake.png"); //load the picture
+		log = new Yulelog(600,600);
+
+
 
 
 	}// BasicGameApp()
@@ -93,6 +119,8 @@ public class BasicGameApp implements Runnable {
 	{
       //calls the move( ) code in the objects
 		claus.move();
+		thanks.move();
+		jack.move();
 
 	}
 	
@@ -143,7 +171,13 @@ public class BasicGameApp implements Runnable {
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
       //draw the image of the astronaut
-		g.drawImage(astroPic, claus.xpos, claus.ypos, claus.width, claus.height, null);
+		g.drawImage(santaPic, claus.xpos, claus.ypos, claus.width, claus.height, null);
+		g.drawImage(pilgrimPic, thanks.xpos, thanks.ypos, thanks.width, thanks.height, null);
+		g.drawImage(scaryPic, jack.xpos, jack.ypos, jack.width, jack.height, null);
+		//foods
+		g.drawImage(cakePic, log.xpos, log.ypos, log.width, log.height, null);
+		g.drawImage(turkeyPic, dinner.xpos, dinner.ypos, dinner.width, dinner.height, null);
+		g.drawImage(candyPic, corn.xpos, corn.ypos, corn.width, corn.height, null);
 
 		g.dispose();
 
