@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Created by chales on 11/6/2017.
  */
@@ -13,6 +15,11 @@ public class Pilgrim {
     public int width;
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public Rectangle hitbox;
+    public boolean iscrashingSanta;
+    public boolean iscrashingPumpkin;
+    public boolean iscrashingFood;
+
 
 
     // METHOD DEFINITION SECTION
@@ -26,11 +33,13 @@ public class Pilgrim {
     public Pilgrim(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =1;
-        dy =0;
+        dx =20;
+        dy =20;
         width = 60;
         height = 60;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
+
 
     } // constructor
 
@@ -38,6 +47,33 @@ public class Pilgrim {
     public void move() {
         xpos = xpos + dx;
         ypos = ypos + dy;
+        bounce();
+        hitbox = new Rectangle(xpos, ypos, width, height);
+
+    }
+
+    public void bounce(){
+
+        if(xpos > 940) {
+
+
+            dx = -dx;
+
+        }
+
+        if(xpos < 0) {
+            dx = -dx;
+        }
+
+        if(ypos < 20) {
+            dy = -dy;
+        }
+
+        if(ypos > 635) {
+            dy = -dy;
+        }
+
+
 
     }
 }

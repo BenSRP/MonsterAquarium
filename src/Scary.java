@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Created by chales on 11/6/2017.
  */
@@ -13,6 +15,9 @@ public class Scary {
     public int width;
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public Rectangle hitbox;
+    public boolean iscrashing;
+
 
 
     // METHOD DEFINITION SECTION
@@ -26,11 +31,12 @@ public class Scary {
     public Scary(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =1;
-        dy =0;
+        dx =30;
+        dy =50;
         width = 60;
         height = 60;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     } // constructor
 
@@ -38,6 +44,33 @@ public class Scary {
     public void move() {
         xpos = xpos + dx;
         ypos = ypos + dy;
+        bounce();
+        hitbox = new Rectangle(xpos, ypos, width, height);
+
+    }
+
+    public void bounce(){
+
+        if(xpos > 940) {
+
+
+            dx = -dx;
+
+        }
+
+        if(xpos < 0) {
+            dx = -dx;
+        }
+
+        if(ypos < 20) {
+            dy = -dy;
+        }
+
+        if(ypos > 635) {
+            dy = -dy;
+        }
+
+
 
     }
 }

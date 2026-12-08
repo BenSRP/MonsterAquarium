@@ -25,9 +25,9 @@ import javax.swing.JPanel;
 public class BasicGameApp implements Runnable {
 
    //Variable Definition Section
-   //Declare the variables used in the program 
+   //Declare the variables used in the program
    //You can set their initial values too
-   
+
    //Sets the width and height of the program window
 	final int WIDTH = 1000;
 	final int HEIGHT = 700;
@@ -36,7 +36,7 @@ public class BasicGameApp implements Runnable {
 	public JFrame frame;
 	public Canvas canvas;
    public JPanel panel;
-   
+
 	public BufferStrategy bufferStrategy;
 	public Image santaPic;
 	public Image pilgrimPic;
@@ -44,6 +44,8 @@ public class BasicGameApp implements Runnable {
 	public Image candyPic;
 	public Image turkeyPic;
 	public Image cakePic;
+	public Image winterPic;
+
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
@@ -65,35 +67,76 @@ public class BasicGameApp implements Runnable {
 	}
 
 
-   // Constructor Method
+
+
+
+		// Constructor Method
    // This has the same name as the class
    // This section is the setup portion of the program
    // Initialize your variables and construct your program objects here.
 	public BasicGameApp() {
-      
-      setUpGraphics();
-       
-      //variable and objects
-      //create (construct) the objects needed for the game and load up 
+
+		setUpGraphics();
+
+		//variable and objects
+		//create (construct) the objects needed for the game and load up
 		santaPic = Toolkit.getDefaultToolkit().getImage("Claus.png"); //load the picture
-		claus = new Santa(10,100);
+		claus = new Santa(10, 100);
 		pilgrimPic = Toolkit.getDefaultToolkit().getImage("Thanksgiver.png"); //load the picture
-		thanks = new Pilgrim(50,50);
+		thanks = new Pilgrim(50, 50);
 		scaryPic = Toolkit.getDefaultToolkit().getImage("Pumpkin.png"); //load the picture
-		jack = new Scary(100,200);
+		jack = new Scary(100, 200);
+		winterPic = Toolkit.getDefaultToolkit().getImage("winterbg.jpg"); //load the picture
 
 		//foods
 		candyPic = Toolkit.getDefaultToolkit().getImage("candycorn.png"); //load the picture
-		corn = new Candycorn(400,400);
+		corn = new Candycorn(400, 400);
 		turkeyPic = Toolkit.getDefaultToolkit().getImage("turkey.png"); //load the picture
-		dinner = new Turkey(500,500);
+		dinner = new Turkey(500, 500);
 		cakePic = Toolkit.getDefaultToolkit().getImage("cake.png"); //load the picture
-		log = new Yulelog(600,600);
+		log = new Yulelog(600, 600);
+	}
+
+	public void crashing() {
+			if (thanks.hitbox.intersects(claus.hitbox) && thanks.iscrashingSanta == false )
+			{
+				System.out.println("crash");
+//			astro.dy = astro.dy +5;
+//			astro.height = astro.height + 1;
+//			astro.width = astro.width + 1;
+				thanks.iscrashingSanta = true;
+				System.out.println(thanks.iscrashingSanta);
+				thanks.dx = -thanks.dx;
+				claus.dx = -claus.dx;
+				thanks.dy = -thanks.dy;
+				claus.dy = -claus.dy;
+
+
+			}
+	//keeps track of when not crashing
+		if (!thanks.hitbox.intersects(claus.hitbox)) {
+			thanks.iscrashingSanta = false;
+			//System.out.println("True");
+
+		}
+
+		if (thanks.hitbox.intersects(jack.hitbox) && thanks.iscrashingPumpkin == false ){
+			thanks.iscrashingPumpkin = true;
+			System.out.println(thanks.iscrashingPumpkin);
+			thanks.dx = -thanks.dx;
+			jack.dx = -jack.dx;
+			thanks.dy = -thanks.dy;
+			jack.dy = -jack.dy;
+		}
+		if (!thanks.hitbox.intersects(jack.hitbox)) {
+			thanks.iscrashingPumpkin = false;
+			//System.out.println("True");
+		}
 
 
 
 
-	}// BasicGameApp()
+		}// BasicGameApp()
 
    
 //*******************************************************************************
@@ -121,6 +164,7 @@ public class BasicGameApp implements Runnable {
 		claus.move();
 		thanks.move();
 		jack.move();
+		crashing();
 
 	}
 	
@@ -170,14 +214,19 @@ public class BasicGameApp implements Runnable {
 		Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
-      //draw the image of the astronaut
-		g.drawImage(santaPic, claus.xpos, claus.ypos, claus.width, claus.height, null);
-		g.drawImage(pilgrimPic, thanks.xpos, thanks.ypos, thanks.width, thanks.height, null);
-		g.drawImage(scaryPic, jack.xpos, jack.ypos, jack.width, jack.height, null);
+
+		//background
+		g.drawImage(winterPic, 0, 0, WIDTH, HEIGHT, null);
 		//foods
 		g.drawImage(cakePic, log.xpos, log.ypos, log.width, log.height, null);
 		g.drawImage(turkeyPic, dinner.xpos, dinner.ypos, dinner.width, dinner.height, null);
 		g.drawImage(candyPic, corn.xpos, corn.ypos, corn.width, corn.height, null);
+		//draw the image of the astronaut
+		g.drawImage(santaPic, claus.xpos, claus.ypos, claus.width, claus.height, null);
+		g.drawImage(pilgrimPic, thanks.xpos, thanks.ypos, thanks.width, thanks.height, null);
+		g.drawImage(scaryPic, jack.xpos, jack.ypos, jack.width, jack.height, null);
+
+
 
 		g.dispose();
 
