@@ -45,6 +45,7 @@ public class BasicGameApp implements Runnable {
 	public Image turkeyPic;
 	public Image cakePic;
 	public Image winterPic;
+	public Image applePic;
 
 
    //Declare the objects used in the program
@@ -55,6 +56,7 @@ public class BasicGameApp implements Runnable {
 	private Candycorn corn;
 	private Turkey dinner;
 	private Yulelog log;
+	private apple evil;
 
 
 
@@ -95,6 +97,8 @@ public class BasicGameApp implements Runnable {
 		dinner = new Turkey(500, 500);
 		cakePic = Toolkit.getDefaultToolkit().getImage("cake.png"); //load the picture
 		log = new Yulelog(600, 600);
+		applePic = Toolkit.getDefaultToolkit().getImage("apple.png"); //load the picture
+		evil = new apple(750, 400);
 	}
 
 	//the guys hit eachother
@@ -149,7 +153,18 @@ public class BasicGameApp implements Runnable {
 		}
 
 		//eating la comida
+		//Pilgrim eats su comida
+		if (thanks.hitbox.intersects(log.hitbox) && thanks.iscrashingYuleLog == false ) {
+			System.out.println("crash");
+			thanks.height = thanks.height + 4;
+			thanks.width = thanks.width + 2;
+			thanks.iscrashingSanta = true;
 
+			if (!thanks.hitbox.intersects(log.hitbox))
+				thanks.iscrashingYuleLog = false;
+				//System.out.println("True");
+
+		}
 
 
 		}// BasicGameApp()
@@ -241,6 +256,7 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(santaPic, claus.xpos, claus.ypos, claus.width, claus.height, null);
 		g.drawImage(pilgrimPic, thanks.xpos, thanks.ypos, thanks.width, thanks.height, null);
 		g.drawImage(scaryPic, jack.xpos, jack.ypos, jack.width, jack.height, null);
+		g.drawImage(applePic, evil.xpos, evil.ypos, evil.width, evil.height, null);
 
 
 
