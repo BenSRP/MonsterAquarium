@@ -149,19 +149,6 @@ public class BasicGameApp implements Runnable {
 		}
 
 		//eating la comida
-		//Pilgrim eating (need to make hitboxes and stuff for the foods)
-		if (thanks.hitbox.intersects(claus.hitbox) && thanks.iscrashingSanta == false )
-		{
-			System.out.println("crash");
-//			astro.dy = astro.dy +5;
-//			astro.height = astro.height + 1;
-//			astro.width = astro.width + 1;
-			thanks.iscrashingSanta = true;
-			System.out.println(thanks.iscrashingSanta);
-			thanks.dx = -thanks.dx;
-			claus.dx = -claus.dx;
-			thanks.dy = -thanks.dy;
-			claus.dy = -claus.dy;
 
 
 
